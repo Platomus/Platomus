@@ -1,0 +1,664 @@
+[
+ {
+  "type": "function",
+  "name": "MAX_BATCH",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "V3_FACTORY",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IV3Factory"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "V3_POSM",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IV3PositionManager"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "V4_POSM",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IV4PositionManager"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "V4_STATE_VIEW",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IV4StateView"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "poolId",
+  "inputs": [
+   {
+    "name": "key",
+    "type": "tuple",
+    "internalType": "struct PoolKey",
+    "components": [
+     {
+      "name": "currency0",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "currency1",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "fee",
+      "type": "uint24",
+      "internalType": "uint24"
+     },
+     {
+      "name": "tickSpacing",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "hooks",
+      "type": "address",
+      "internalType": "address"
+     }
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "pure"
+ },
+ {
+  "type": "function",
+  "name": "v3Count",
+  "inputs": [
+   {
+    "name": "owner",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v3PoolStates",
+  "inputs": [
+   {
+    "name": "pools",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "type": "tuple[]",
+    "internalType": "struct PlatomusLens.PoolState[]",
+    "components": [
+     {
+      "name": "pool",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "sqrtPriceX96",
+      "type": "uint160",
+      "internalType": "uint160"
+     },
+     {
+      "name": "currentTick",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "liquidity",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "ok",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v3Positions",
+  "inputs": [
+   {
+    "name": "owner",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "offset",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "limit",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "type": "tuple[]",
+    "internalType": "struct PlatomusLens.V3Position[]",
+    "components": [
+     {
+      "name": "tokenId",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "token0",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "token1",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "fee",
+      "type": "uint24",
+      "internalType": "uint24"
+     },
+     {
+      "name": "tickLower",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "tickUpper",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "liquidity",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "owed0",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "owed1",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "pool",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "sqrtPriceX96",
+      "type": "uint160",
+      "internalType": "uint160"
+     },
+     {
+      "name": "currentTick",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "ok",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   },
+   {
+    "name": "total",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v3PositionsByIds",
+  "inputs": [
+   {
+    "name": "ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "type": "tuple[]",
+    "internalType": "struct PlatomusLens.V3Position[]",
+    "components": [
+     {
+      "name": "tokenId",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "token0",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "token1",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "fee",
+      "type": "uint24",
+      "internalType": "uint24"
+     },
+     {
+      "name": "tickLower",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "tickUpper",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "liquidity",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "owed0",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "owed1",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "pool",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "sqrtPriceX96",
+      "type": "uint160",
+      "internalType": "uint160"
+     },
+     {
+      "name": "currentTick",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "ok",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v3PositionsOwnedByIds",
+  "inputs": [
+   {
+    "name": "owner",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "type": "tuple[]",
+    "internalType": "struct PlatomusLens.V3Position[]",
+    "components": [
+     {
+      "name": "tokenId",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "token0",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "token1",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "fee",
+      "type": "uint24",
+      "internalType": "uint24"
+     },
+     {
+      "name": "tickLower",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "tickUpper",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "liquidity",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "owed0",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "owed1",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "pool",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "sqrtPriceX96",
+      "type": "uint160",
+      "internalType": "uint160"
+     },
+     {
+      "name": "currentTick",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "ok",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v4Count",
+  "inputs": [
+   {
+    "name": "owner",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v4NextTokenId",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v4OwnedInRange",
+  "inputs": [
+   {
+    "name": "owner",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "fromId",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "toId",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   },
+   {
+    "name": "scanned",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v4PoolStates",
+  "inputs": [
+   {
+    "name": "poolIds",
+    "type": "bytes32[]",
+    "internalType": "bytes32[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "type": "tuple[]",
+    "internalType": "struct PlatomusLens.V4PoolState[]",
+    "components": [
+     {
+      "name": "poolId",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "sqrtPriceX96",
+      "type": "uint160",
+      "internalType": "uint160"
+     },
+     {
+      "name": "currentTick",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "lpFee",
+      "type": "uint24",
+      "internalType": "uint24"
+     },
+     {
+      "name": "liquidity",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "ok",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "v4PositionsByIds",
+  "inputs": [
+   {
+    "name": "owner",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "type": "tuple[]",
+    "internalType": "struct PlatomusLens.V4Position[]",
+    "components": [
+     {
+      "name": "tokenId",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "poolId",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "currency0",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "currency1",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "fee",
+      "type": "uint24",
+      "internalType": "uint24"
+     },
+     {
+      "name": "tickSpacing",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "hooks",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "tickLower",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "tickUpper",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "liquidity",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "sqrtPriceX96",
+      "type": "uint160",
+      "internalType": "uint160"
+     },
+     {
+      "name": "currentTick",
+      "type": "int24",
+      "internalType": "int24"
+     },
+     {
+      "name": "ok",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ }
+]
