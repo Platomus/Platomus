@@ -53,7 +53,7 @@
   "pass": {
     "hypeFee": "0.0001 HYPE",
     "length": "24 hours",
-    "burn": "10,000 PLATOMUS once the token is set",
+    "burn": "10,000 PLATOMUS, live (token set on the pass)",
     "buyback": "0xAcac431840CAC07644Fa2cA7465ecCcd23E38B95"
   },
   "token": {

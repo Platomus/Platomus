@@ -8,7 +8,7 @@ order, a key trade, a coin launch, founding a clan or posting a note asks the wa
 | Path | Price | Where it goes |
 |---|---|---|
 | `payWithHype()` | 0.0001 HYPE | Collects in PlatomusPass. `sweep()` sends it to the buyback wallet, which buys PLATOMUS and burns it. |
-| `payWithBurn()` | 10,000 PLATOMUS | Sent from your wallet to `0x000000000000000000000000000000000000dEaD` in the same transaction. Opens once the token is set. |
+| `payWithBurn()` | 10,000 PLATOMUS | Sent from your wallet to `0x000000000000000000000000000000000000dEaD` in the same transaction. Live: the token is set on the pass. |
 
 Either way `passUntil[wallet]` moves to `max(now, passUntil) + 24 hours`, so buying again adds a day on top.
 
