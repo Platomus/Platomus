@@ -58,7 +58,9 @@
   },
   "token": {
     "symbol": "PLATOMUS",
-    "address": null,
-    "status": "soon"
+    "address": "0x21c03e66152bcc2e9216F8334E20F30EC7aa8cDe",
+    "status": "live",
+    "explorer": "https://elysium.kinetiq.xyz/explorer/address/0x21c03e66152bcc2e9216F8334E20F30EC7aa8cDe",
+    "buy": "https://montramarkets.xyz/token/0x21c03e66152bcc2e9216f8334e20f30ec7aa8cde"
   }
 }

@@ -17,11 +17,10 @@
 
 > **PLATOMUS token**
 >
-> **CA:** soon.
+> **CA:** [`0x21c03e66152bcc2e9216F8334E20F30EC7aa8cDe`](https://elysium.kinetiq.xyz/explorer/address/0x21c03e66152bcc2e9216F8334E20F30EC7aa8cDe)
 >
-> The contract address will be published here, on [platomus.com](https://platomus.com) and on
-> [x.com/UsePlatomus](https://x.com/UsePlatomus) at the same moment. Until then there is no Platomus token, and
-> anything that claims to be one is not.
+> Elysium, chain id 99901. Buy on [platomus.com](https://montramarkets.xyz/token/0x21c03e66152bcc2e9216f8334e20f30ec7aa8cde). This is the only Platomus token: the same address is on
+> [platomus.com](https://platomus.com) and [x.com/UsePlatomus](https://x.com/UsePlatomus). Anything else is not it.
 
 ## The idea
 
