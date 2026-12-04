@@ -73,8 +73,8 @@ solidity/src/      the six contracts above, plus PlatomusCoin (what PlatomusLaun
 abi/               their ABIs, as JSON
 chain/elysium.json addresses, deploy blocks, explorer and Sourcify links
 notes/             the pass, key markets, ladders, post quantum
-pq/                sealed notes: the X25519MLKEM768 group, the envelope, reader keys (as on platomus.com)
-vendor/            the noble post quantum, curves, hashes and ciphers bundle the pq code imports (MIT)
+pq/                sealed notes: the X25519MLKEM768 group, the envelope, reader keys
+vendor/            the noble post quantum, curves, hashes, ciphers bundle (MIT)
 tools/             pass-check.mjs: read any wallet's pass from Elysium, no keys needed
                    exposure-check.mjs: is an address's public key on chain yet
                    seal-roundtrip.mjs: seal a note and open it again, locally
