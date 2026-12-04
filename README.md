@@ -56,14 +56,29 @@ Read-only batch reads. Every function is view.
 
 Deploy blocks, explorer and Sourcify links: [chain/elysium.json](chain/elysium.json). ABIs: [abi/](abi).
 
+## Post quantum
+
+TLS 1.3 to platomus.com and to the Elysium RPC negotiates **X25519MLKEM768**, the hybrid of ML-KEM-768 (NIST FIPS 203)
+and X25519. On [platomus.com/quantum](https://platomus.com/quantum) a wallet can publish an RFC 10024 reader key and
+receive **sealed notes**: sealed in the sender's browser, carried by Elysium only as sealed bytes, opened only by the
+recipient's reader key. The same page checks whether any address's public key is on chain yet.
+
+Wallet signatures on Elysium stay secp256k1. The chain sets that, and Platomus says so plainly. The model, the envelope
+and what stays public: [notes/post-quantum.md](notes/post-quantum.md). The code the site runs: [pq/](pq).
+
 ## In this repository
 
 ```
 solidity/src/      the six contracts above, plus PlatomusCoin (what PlatomusLaunch deploys)
 abi/               their ABIs, as JSON
 chain/elysium.json addresses, deploy blocks, explorer and Sourcify links
-notes/             the pass, key markets, ladders
+notes/             the pass, key markets, ladders, post quantum
+pq/                sealed notes: the X25519MLKEM768 group, the envelope, reader keys (as on platomus.com)
+vendor/            the noble post quantum, curves, hashes and ciphers bundle the pq code imports (MIT)
 tools/             pass-check.mjs: read any wallet's pass from Elysium, no keys needed
+                   exposure-check.mjs: is an address's public key on chain yet
+                   seal-roundtrip.mjs: seal a note and open it again, locally
+CHANGELOG.md       what shipped, by day
 ```
 
 Build the contracts with [Foundry](https://book.getfoundry.sh):
@@ -76,6 +91,13 @@ Check a pass:
 
 ```bash
 node tools/pass-check.mjs 0xYourWallet
+```
+
+Check whether an address has exposed its public key, and seal a note locally:
+
+```bash
+node tools/exposure-check.mjs 0xYourWallet
+node tools/seal-roundtrip.mjs "any text"
 ```
 
 The web app, the chain indexer and the X agent behind [x.com/UsePlatomus](https://x.com/UsePlatomus) are not part of
