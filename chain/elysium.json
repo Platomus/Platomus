@@ -19,7 +19,7 @@
       "deployBlock": 15489729,
       "explorer": "https://elysium.kinetiq.xyz/explorer/address/0xb61a09a850b4B7a01203ffb8d0e2799314aFf1E0",
       "sourcify": "https://repo.sourcify.dev/99901/0xb61a09a850b4B7a01203ffb8d0e2799314aFf1E0",
-      "role": "The 24-hour pass a wallet buys before it acts on the app. Records when each pass ends; collects the HYPE toll for the buyback."
+      "role": "The 24-hour pass a wallet buys before it acts on the app. Records when each pass ends. Bought by burning 10,000 PLATOMUS."
     },
     "PlatomusLaunch": {
       "address": "0xBe9e24095e97E3278679f40f9A7b0d5e14eaB6b2",
@@ -52,8 +52,9 @@
   },
   "pass": {
     "hypeFee": "0.0001 HYPE",
+    "hypePath": "closed by the owner since 6 Dec 2026",
     "length": "24 hours",
-    "burn": "10,000 PLATOMUS, live (token set on the pass)",
+    "burn": "10,000 PLATOMUS, live (token set on the pass), the only way in",
     "buyback": "0xAcac431840CAC07644Fa2cA7465ecCcd23E38B95"
   },
   "token": {

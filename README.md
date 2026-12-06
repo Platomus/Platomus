@@ -39,8 +39,8 @@ Elysium, chain id `99901`, gas in HYPE. All six contracts are verified on Sourci
 Key markets for clans and traders, member revenue, notes and pledges. See [notes/key-markets.md](notes/key-markets.md).
 
 **PlatomusPass** · [`0xb61a09a850b4B7a01203ffb8d0e2799314aFf1E0`](https://elysium.kinetiq.xyz/explorer/address/0xb61a09a850b4B7a01203ffb8d0e2799314aFf1E0)<br>
-The 24-hour pass for acting on the app: 0.0001 HYPE bought back as PLATOMUS and burned, or 10,000 PLATOMUS burned
-straight to the dead address. See [notes/the-pass.md](notes/the-pass.md).
+The 24-hour pass for acting on the app: 10,000 PLATOMUS burned straight to the dead address, the only way in since
+6 December 2026 (the 0.0001 HYPE path is closed). See [notes/the-pass.md](notes/the-pass.md).
 
 **PlatomusLaunch** · [`0xBe9e24095e97E3278679f40f9A7b0d5e14eaB6b2`](https://elysium.kinetiq.xyz/explorer/address/0xBe9e24095e97E3278679f40f9A7b0d5e14eaB6b2)<br>
 A fixed-supply coin and its Uniswap v3 pool in one transaction, paired against any token on Elysium. At least half the

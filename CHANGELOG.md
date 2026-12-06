@@ -2,6 +2,11 @@
 
 Dates in UTC.
 
+## 6 Dec 2026
+- **The pass is burn only:** every 24-hour pass now burns 10,000 PLATOMUS, sent from the buyer's wallet to the dead
+  address. The owner closed the 0.0001 HYPE path on PlatomusPass (`setHypeOpen(false)`). Passes already bought keep
+  their end time. [notes/the-pass.md](notes/the-pass.md), [tools/pass-check.mjs](tools/pass-check.mjs).
+
 ## 4 Dec 2026
 - **Key exposure check** on [platomus.com/quantum](https://platomus.com/quantum): any address classed as exposed, hidden or
   contract from two reads (nonce and code). The same rule is in [tools/exposure-check.mjs](tools/exposure-check.mjs).
