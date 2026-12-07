@@ -1,0 +1,14 @@
+{
+  "name": "platomus",
+  "private": true,
+  "type": "module",
+  "description": "Platomus: contracts, sealed notes code and the pool radar for Elysium",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "radar": "node tools/radar.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

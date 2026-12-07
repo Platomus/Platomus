@@ -2,7 +2,17 @@
 
 Dates in UTC.
 
+## 7 Dec 2026
+- **Radar RSS feed:** [platomus.com/radar.xml](https://platomus.com/radar.xml), the radar as RSS 2.0, one item per pool
+  keyed by its pool id. `?only=v3` and `?only=platomus` work as on the JSON answer.
+- This repository: the radar code ([radar/](radar)) with [tools/radar.mjs](tools/radar.mjs), the contract tests
+  ([solidity/test/](solidity/test), 207 Foundry tests with forge-std as a submodule) and Node tests for pq/ and
+  radar/ ([test/](test)).
+
 ## 6 Dec 2026
+- **Radar:** [platomus.com/radar](https://platomus.com/radar) lists new Uniswap v3 and v4 pools on Elysium as they open,
+  with the venue, the hook, a liquidity reading and the deployer's key exposure. JSON at `/ix/radar`. Token pages fall
+  back to the chain's own logs for pools no market data source has listed yet.
 - **The pass is burn only:** every 24-hour pass now burns 10,000 PLATOMUS, sent from the buyer's wallet to the dead
   address. The owner closed the 0.0001 HYPE path on PlatomusPass (`setHypeOpen(false)`). Passes already bought keep
   their end time. [notes/the-pass.md](notes/the-pass.md), [tools/pass-check.mjs](tools/pass-check.mjs).

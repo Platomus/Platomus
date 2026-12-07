@@ -66,25 +66,56 @@ recipient's reader key. The same page checks whether any address's public key is
 Wallet signatures on Elysium stay secp256k1. The chain sets that, and Platomus says so plainly. The model, the envelope
 and what stays public: [notes/post-quantum.md](notes/post-quantum.md). The code the site runs: [pq/](pq).
 
+## Radar
+
+[platomus.com/radar](https://platomus.com/radar) lists every Uniswap v3 and v4 pool as it opens on Elysium, newest first,
+read from the chain itself: `PoolCreated` on the v3 factory and `Initialize` on the v4 PoolManager. Each row names the
+token and its pair, the venue (fee tier, and for v4 whether a hook sits on the pool), the block and UTC time, a cheap
+liquidity reading, and the deployer with its key exposure: tx 1 means opening the pool was the account's first act on
+Elysium. Unread cells say n/a. The same answer is JSON at [platomus.com/ix/radar](https://platomus.com/ix/radar) and
+RSS 2.0 at [platomus.com/radar.xml](https://platomus.com/radar.xml) (both take `?only=v3` or `?only=platomus`).
+
+The public node refuses an answer of more than 10,000 logs, so the walk pages backwards in windows and halves any
+window the node refuses; after the first walk it reads only new blocks. The code is [radar/radar.js](radar/radar.js)
+with its small helpers in [radar/lib/](radar/lib), and [test/radar.test.mjs](test/radar.test.mjs) checks it against a
+fake node. A new pool is a fact on chain, not a recommendation.
+
 ## In this repository
 
 ```
 solidity/src/      the six contracts above, plus PlatomusCoin (what PlatomusLaunch deploys)
+solidity/test/     207 Foundry tests: unit, fuzz, invariant, regression and fork tests
 abi/               their ABIs, as JSON
 chain/elysium.json addresses, deploy blocks, explorer and Sourcify links
 notes/             the pass, key markets, ladders, post quantum
 pq/                sealed notes: the X25519MLKEM768 group, the envelope, reader keys
+radar/             the radar: new Uniswap v3 and v4 pools on Elysium, the code behind /radar and radar.xml
 vendor/            the noble post quantum, curves, hashes, ciphers bundle (MIT)
+test/              Node tests for pq/ and radar/ (node --test, no network)
 tools/             pass-check.mjs: read any wallet's pass from Elysium, no keys needed
                    exposure-check.mjs: is an address's public key on chain yet
                    seal-roundtrip.mjs: seal a note and open it again, locally
+                   radar.mjs: the newest pools on Elysium, or the same answer as RSS
 CHANGELOG.md       what shipped, by day
 ```
 
-Build the contracts with [Foundry](https://book.getfoundry.sh):
+Build and test the contracts with [Foundry](https://book.getfoundry.sh). forge-std is a submodule:
 
 ```bash
-cd solidity && forge build
+git submodule update --init
+cd solidity && forge build && forge test
+```
+
+The fork tests (`*.fork.t.sol`) skip without a fork. Run them against live Elysium with:
+
+```bash
+forge test --match-path "test/*.fork.t.sol" --fork-url https://rpc.elysium.kinetiq.xyz
+```
+
+Run the Node tests (Node 20 or later, no dependencies, no network):
+
+```bash
+node --test
 ```
 
 Check a pass:
@@ -98,6 +129,14 @@ Check whether an address has exposed its public key, and seal a note locally:
 ```bash
 node tools/exposure-check.mjs 0xYourWallet
 node tools/seal-roundtrip.mjs "any text"
+```
+
+Follow new pools on Elysium from a terminal, or as RSS:
+
+```bash
+node tools/radar.mjs
+node tools/radar.mjs --only=v3
+node tools/radar.mjs --rss > radar.xml
 ```
 
 The web app, the chain indexer and the X agent behind [x.com/UsePlatomus](https://x.com/UsePlatomus) are not part of
