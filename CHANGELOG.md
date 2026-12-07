@@ -8,6 +8,10 @@ Dates in UTC.
 - This repository: the radar code ([radar/](radar)) with [tools/radar.mjs](tools/radar.mjs), the contract tests
   ([solidity/test/](solidity/test), 197 Foundry tests with forge-std as a submodule) and Node tests for pq/ and
   radar/ ([test/](test)).
+- Fork tests: the router and launch fork tests traded through BOZO/USDC 0.01% and WHYPE/BUGCAT 0.01%, both emptied by
+  7 Dec (no liquidity in range), and failed with the router's `ZeroAmount()`. They now use the first of a few live
+  Uniswap v3 pools with liquidity in range at the fork block and say which one they used. Against live Elysium at
+  block 19,348,731 (7 Dec, 15:28 UTC): 22 of 22 fork tests pass.
 
 ## 6 Dec 2026
 - **Radar:** [platomus.com/radar](https://platomus.com/radar) lists new Uniswap v3 and v4 pools on Elysium as they open,

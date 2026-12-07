@@ -13,7 +13,14 @@ import {PlatomusRouter} from "../src/PlatomusRouter.sol";
  * and the assumption most likely to be wrong is the one a mock would encode.
  * So this deploys the factory onto a fork of live Elysium mainnet and launches
  * real coins into real pools: against USDC, against another project's token
- * (BOZO, bought through PlatomusRouter first), and against native HYPE.
+ * (bought through PlatomusRouter first), and against native HYPE.
+ *
+ * TRAP: the token launched against has to be bought from a pool that still
+ * trades. This used BOZO from BOZO/USDC 0.01%, which was emptied by
+ * 2026-12-07 (zero liquidity in range, dust left), so the buy reverted with
+ * the router's ZeroAmount after walking every tick. It now buys from the
+ * first of a few live USDC pools that has liquidity in range at the fork
+ * block, and skips with the reason only if all of them are empty.
  *
  * The last test is the one that matters most. It launches a coin and then buys
  * it through PlatomusRouter in the next call - no indexer, no waiting, no
@@ -50,7 +57,9 @@ contract PlatomusLaunchForkTest is Test {
     PlatomusRouter router;
 
     address constant USDC = 0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65; // 6 decimals
-    address constant BOZO = 0xc079402DA2caF3E7B11a317ADBb7f851d8EDf4E1; // bought via BOZO/USDC 0.01%
+    address constant BOZO = 0xc079402DA2caF3E7B11a317ADBb7f851d8EDf4E1; // BOZO/USDC 0.01%, empty since 2026-12-07
+    address constant TROY = 0x597E37295E8Ee74d55969def5007dD5Afb3A6b2a; // Troy/USDC 1%
+    address constant NVDA3L = 0xC4be5f25DFaA81ed188dB01fEE37e2ED4163C8D5; // xyz:NVDA3L/USDC 1%
     address constant WHYPE = 0xbA876237B0F021A6c6D852d6c26E107997cC5E81;
     address constant FACTORY = 0x1707327F626496A7b5b3872e7E4d2879Df7d7a9f;
     address constant POSM = 0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f;
@@ -139,49 +148,50 @@ contract PlatomusLaunchForkTest is Test {
     /// THE POINT OF THE FEATURE: a coin priced in another project's token.
     function test_launches_against_another_token() public {
         if (_skipIfNoFork()) return;
+        (address pair, uint24 buyFee) = _pickLiveUsdcPool();
 
         PlatomusLaunch.LaunchParams memory p = _base();
-        p.name = "Bozo Maximalist";
-        p.symbol = "BOZOMAX";
-        p.pair = BOZO;
+        p.name = "Pair Maximalist";
+        p.symbol = "PAIRMAX";
+        p.pair = pair;
         p.fee = 10000;
 
-        // BOZO is bought rather than written into storage: buying it proves the
-        // same wallet flow a user takes to get here in the first place, through
-        // the router the site itself sends orders to.
-        _fund(USDC, alice, 200 * 1e6);
+        // The pair token is bought rather than written into storage: buying it
+        // proves the same wallet flow a user takes to get here in the first
+        // place, through the router the site itself sends orders to.
+        _fund(USDC, alice, 20 * 1e6);
         vm.startPrank(alice);
-        IERC20(USDC).approve(address(router), 200 * 1e6);
+        IERC20(USDC).approve(address(router), 20 * 1e6);
         p.pairAmount = router.exactInputSingle(
             PlatomusRouter.ExactInputSingleParams({
                 tokenIn: USDC,
-                tokenOut: BOZO,
-                fee: 100,
-                amountIn: 200 * 1e6,
+                tokenOut: pair,
+                fee: buyFee,
+                amountIn: 20 * 1e6,
                 amountOutMinimum: 1,
                 recipient: address(0),
                 deadline: block.timestamp + 300
             })
         );
-        assertGt(p.pairAmount, 0, "could not buy any BOZO to launch against");
+        assertGt(p.pairAmount, 0, "could not buy any of the pair token to launch against");
 
-        IERC20(BOZO).approve(address(launch), p.pairAmount);
+        IERC20(pair).approve(address(launch), p.pairAmount);
         (address coin, address pool, uint256 tokenId) = launch.launch(p);
         vm.stopPrank();
 
-        assertEq(IUniswapV3Factory(FACTORY).getPool(coin, BOZO, 10000), pool, "the factory disagrees");
+        assertEq(IUniswapV3Factory(FACTORY).getPool(coin, pair, 10000), pool, "the factory disagrees");
         (uint160 sqrtPriceX96,,,,,,) = IUniswapV3Pool(pool).slot0();
         assertGt(sqrtPriceX96, 0, "the pool was never initialised");
         assertGt(IUniswapV3Pool(pool).liquidity(), 0);
         assertEq(IERC721(POSM).ownerOf(tokenId), alice);
-        assertEq(IERC20(BOZO).balanceOf(address(launch)), 0, "the launchpad kept BOZO");
+        assertEq(IERC20(pair).balanceOf(address(launch)), 0, "the launchpad kept the pair token");
 
-        // The pool's other side really is BOZO, not a stand-in for it.
+        // The pool's other side really is the pair token, not a stand-in for it.
         address other = IUniswapV3Pool(pool).token0() == coin
             ? IUniswapV3Pool(pool).token1()
             : IUniswapV3Pool(pool).token0();
-        assertEq(other, BOZO, "the pair is not BOZO");
-        console.log("launched %s against %s", coin, IERC20(BOZO).symbol());
+        assertEq(other, pair, "the pool is not paired with the token bought");
+        console.log("launched %s against %s", coin, IERC20(pair).symbol());
     }
 
     /// Native HYPE: the caller sends value and never touches WHYPE themselves.
@@ -317,6 +327,32 @@ contract PlatomusLaunchForkTest is Test {
         launch.launch(p);
         vm.stopPrank();
         assertEq(launch.count(), 0, "a refused launch was still recorded");
+    }
+
+    /*
+     * The first USDC pool from a short list of other projects' tokens that can
+     * actually trade at the fork block: code at the factory's address,
+     * liquidity in range, and some of the token in it. Skips the test, with the
+     * reason, only when none of them can.
+     */
+    function _pickLiveUsdcPool() internal returns (address token, uint24 fee) {
+        address[3] memory tokens = [TROY, NVDA3L, BOZO];
+        uint24[3] memory fees = [uint24(10000), uint24(10000), uint24(100)];
+        for (uint256 i = 0; i < tokens.length; i++) {
+            address pool = IUniswapV3Factory(FACTORY).getPool(tokens[i], USDC, fees[i]);
+            if (pool == address(0) || pool.code.length == 0) continue;
+            if (IUniswapV3Pool(pool).liquidity() == 0) {
+                console.log("candidate %s: no liquidity in range at block %s", pool, block.number);
+                continue;
+            }
+            if (IERC20(tokens[i]).balanceOf(pool) == 0) {
+                console.log("candidate %s: holds none of the token", pool);
+                continue;
+            }
+            console.log("buying the pair token from pool %s", pool);
+            return (tokens[i], fees[i]);
+        }
+        vm.skip(true, "every candidate USDC pool is empty at the fork block");
     }
 
     /*
