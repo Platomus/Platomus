@@ -6,7 +6,7 @@ Dates in UTC.
 - **Radar RSS feed:** [platomus.com/radar.xml](https://platomus.com/radar.xml), the radar as RSS 2.0, one item per pool
   keyed by its pool id. `?only=v3` and `?only=platomus` work as on the JSON answer.
 - This repository: the radar code ([radar/](radar)) with [tools/radar.mjs](tools/radar.mjs), the contract tests
-  ([solidity/test/](solidity/test), 207 Foundry tests with forge-std as a submodule) and Node tests for pq/ and
+  ([solidity/test/](solidity/test), 197 Foundry tests with forge-std as a submodule) and Node tests for pq/ and
   radar/ ([test/](test)).
 
 ## 6 Dec 2026

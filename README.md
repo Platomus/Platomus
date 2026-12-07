@@ -84,7 +84,7 @@ fake node. A new pool is a fact on chain, not a recommendation.
 
 ```
 solidity/src/      the six contracts above, plus PlatomusCoin (what PlatomusLaunch deploys)
-solidity/test/     207 Foundry tests: unit, fuzz, invariant, regression and fork tests
+solidity/test/     197 Foundry tests: 175 unit, fuzz, invariant and regression, 22 fork
 abi/               their ABIs, as JSON
 chain/elysium.json addresses, deploy blocks, explorer and Sourcify links
 notes/             the pass, key markets, ladders, post quantum
