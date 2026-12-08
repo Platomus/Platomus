@@ -1,0 +1,14 @@
+{
+  "name": "platomus-radar-clef",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "wrangler dev --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.0.0"
+  }
+}

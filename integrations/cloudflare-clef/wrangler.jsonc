@@ -1,0 +1,10 @@
+{
+  "name": "platomus-radar-clef",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "vars": {
+    "GATEWAY_ID": "platomus",
+    "RADAR_URL": "https://platomus.com/radar.xml"
+  }
+}
